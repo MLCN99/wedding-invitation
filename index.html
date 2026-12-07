@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Date to Remember</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(10, 15, 35, 0.45), rgba(10, 15, 35, 0.75)),
+                url('wedding_background.jpg') center center / cover fixed;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(15, 20, 45, 0.88);
+            border: 2px solid rgba(212, 175, 55, 0.8);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .header .subtitle {
+            font-family: 'Cinzel', serif;
+            color: #d8c28a;
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 38px;
+            color: #f8e7b0;
+            text-shadow: 0 0 15px rgba(255, 215, 120, 0.5);
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #d5d5e8;
+            font-size: 14px;
+        }
+
+        .divider {
+            width: 70%;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #d4af37,
+                transparent
+            );
+            margin: 25px auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: #e8d39b;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .quest-details {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            margin: 15px 0;
+        }
+
+        .detail-label {
+            color: #c5b27e;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            color: #fff;
+            font-size: 17px;
+            margin-top: 5px;
+        }
+
+        .description {
+            color: #d5d5e8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .rsvp-button {
+            min-width: 115px;
+            padding: 12px 25px;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            background: linear-gradient(45deg, #5a477e, #30264f);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .rsvp-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .rsvp-button:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .footer {
+            color: #a9a9c2;
+            font-size: 11px;
+            margin-top: 35px;
+        }
+
+        /* Music control */
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(15, 20, 45, 0.9);
+            color: #f8e7b0;
+            border: 1px solid #d4af37;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .music-control:hover {
+            background: rgba(70, 55, 100, 0.95);
+        }
+
+        /* Modal */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            padding: 45px 30px;
+            text-align: center;
+            background: linear-gradient(145deg, #242044, #11162e);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            animation: modalAppear 0.5s ease;
+        }
+
+        .modal-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            color: #f8e7b0;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #ddd;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .modal-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            color: #d4af37;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Confetti */
+
+        .confetti {
+            position: fixed;
+            top: -15px;
+            pointer-events: none;
+            z-index: 2000;
+            animation-name: confetti-fall;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes confetti-fall {
+            from {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .detail-value {
+                font-size: 15px;
+            }
+
+            .rsvp-button {
+                min-width: 100px;
+                padding: 11px 18px;
+            }
+
+            .music-control {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Music -->
+    <audio id="arcanaMusic" loop preload="auto">
+        <source src="arcana-bgm.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+    </audio>
+
+    <button class="music-control" id="musicButton" onclick="toggleArcanaMusic()">
+        ♫ Play Music
+    </button>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="subtitle">A SPECIAL QUEST AWAITS</div>
+
+            <h1>A Date to Remember</h1>
+
+            <p>One adventure, two hearts, countless memories.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">Quest Details</h2>
+
+        <div class="quest-details">
+
+            <div class="detail">
+                <div class="detail-label">Quest Name</div>
+                <div class="detail-value">Proof Of Love</div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-label">Date</div>
+                <div class="detail-value">21/12/2024 - 22/12/2024</div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-label">Destination</div>
+                <div class="detail-value">Kuala Lumpur</div>
+            </div>
+
+        </div>
+
+        <p class="description">
+            A new adventure is waiting for us.
+            Are you ready to embark on this journey together?
+            Your presence is the only requirement.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">Will You Accept This Quest?</h2>
+
+        <p class="description">
+            Choose your response below, adventurer.
+        </p>
+
+        <div class="rsvp-buttons">
+            <button class="rsvp-button" onclick="markAsYes(this)">Yes</button>
+            <button class="rsvp-button" onclick="markAsYes(this)">Maybe</button>
+            <button class="rsvp-button" onclick="markAsYes(this)">No</button>
+        </div>
+
+        <div class="footer">
+            Made with love, for my favourite person.
+        </div>
+
+    </div>
+
+    <!-- She Said Yes Modal -->
+
+    <div id="myModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+
+            <button class="close-button" onclick="closeModal()">&times;</button>
+
+            <div class="modal-icon">💖</div>
+
+            <h2>She Said Yes!</h2>
+
+            <p>
+                Quest Accepted!<br><br>
+                The greatest adventure is the one we take together.
+                I can't wait to create more wonderful memories with you.
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+
+        // Background Music
+
+        const arcanaMusic = document.getElementById("arcanaMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        async function startArcanaMusic() {
+            try {
+                arcanaMusic.volume = 0.35;
+                await arcanaMusic.play();
+                musicButton.textContent = "♫ Pause Music";
+            } catch (error) {
+                console.error("Unable to play music:", error);
+                musicButton.textContent = "♫ Play Music";
+            }
+        }
+
+        function toggleArcanaMusic() {
+            if (arcanaMusic.paused) {
+                startArcanaMusic();
+            } else {
+                arcanaMusic.pause();
+                musicButton.textContent = "♫ Play Music";
+            }
+        }
+
+        // RSVP Buttons
+
+        const buttons = document.querySelectorAll('.rsvp-button');
+        let yesCount = 0;
+        let celebrationStarted = false;
+
+        function markAsYes(button) {
+
+            // Preserve the original button styling
+
+            button.textContent = "Yes";
+            button.style.background = "linear-gradient(45deg, #32cd32, #228b22)";
+            button.style.boxShadow = "0 0 20px rgba(50, 205, 50, 0.8)";
+            button.disabled = true;
+
+            // Start music on first RSVP interaction if it isn't playing
+
+            if (arcanaMusic.paused) {
+                startArcanaMusic();
+            }
+
+            yesCount++;
+
+            // All buttons must be clicked before the celebration starts
+
+            if (yesCount === buttons.length && !celebrationStarted) {
+                celebrationStarted = true;
+
+                setTimeout(() => {
+                    celebrate();
+                }, 500);
+            }
+        }
+
+        // Celebration
+
+        function celebrate() {
+            const modal = document.getElementById("myModal");
+
+            modal.style.display = "flex";
+
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        // Close modal when clicking outside the content
+
+        window.addEventListener("click", function(event) {
+            const modal = document.getElementById("myModal");
+
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Confetti Animation
+
+        function createConfetti() {
+
+            const colors = [
+                "#FFD700",
+                "#FF69B4",
+                "#00FFFF",
+                "#ADFF2F",
+                "#FF6347",
+                "#FFFFFF",
+                "#DDA0DD"
+            ];
+
+            for (let i = 0; i < 150; i++) {
+
+                const confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                const size = Math.random() * 8 + 5;
+
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.width = size + "px";
+                confetti.style.height = size * 1.5 + "px";
+                confetti.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                confetti.style.animationDelay =
+                    Math.random() * 1.5 + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 7000);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
